@@ -7,17 +7,20 @@ import { audioService } from './services/audioService';
 import { Volume2, VolumeX, Info, Music } from 'lucide-react';
 
 function App() {
-  // Index 0: Hole 1 (Back), 1: Hole 2, 2: Hole 3, 3: Hole 4
-  const [fingering, setFingering] = useState<FingeringState>([false, false, false, false]);
+  // Index 0: Hole 1 (Back), 1: Hole 2, 2: Hole 3, 3: Hole 4, 4: Hole 5
+  const [fingering, setFingering] = useState<FingeringState>([false, false, false, false, false]);
   const [currentNote, setCurrentNote] = useState<Note>(NOTES.TAE);
   const [hint, setHint] = useState<string>('');
   const [isPlaying, setIsPlaying] = useState(false);
 
   // Determine note based on STRICT fingering rules
   const calculateNote = useCallback((holes: FingeringState): Note => {
-    const [hole1, hole2, hole3, hole4] = holes;
+    const [hole1, hole2, hole3, hole4, hole5] = holes;
 
     // Strict Pattern Matching based on "Jung Im Mu Hwang Tae" order
+    // Note: For basic educational purposes, Hole 5 is typically left open for these 5 notes.
+    // If Hole 5 is closed, it is considered an "unlearned" or "invalid" fingering for this scope.
+    if (hole5) return INVALID_NOTE;
     
     // 0 holes -> Tae (F)
     if (!hole1 && !hole2 && !hole3 && !hole4) return NOTES.TAE;
@@ -40,20 +43,8 @@ function App() {
 
   // Generate helpful hints for invalid states
   const getFingeringHint = useCallback((holes: FingeringState): string => {
-    const [hole1, hole2, hole3, hole4] = holes;
-
-    // Case 1: Trying to play lower notes without the back hole (Hole 1)
-    if (!hole1 && (hole2 || hole3 || hole4)) {
-      return "높은 음(태)을 제외하고는 '제 1공(뒤)'을 꼭 막아야 합니다!";
-    }
-
-    // Case 2: Holes not closed in order 1 -> 2 -> 3 -> 4
-    if ((hole3 && !hole2) || (hole4 && !hole3)) {
-      return "위쪽 구멍부터 순서대로 빈틈없이 막아야 합니다. (1공 -> 2공 -> 3공...)";
-    }
-
-    // Case 3: Random combinations
-    return "제 1공부터 순서대로 막아보세요!";
+    // User requested specifically for this message to appear for any invalid/unlearned fingering
+    return "아직 배우지 않은 운지법 입니다.";
   }, []);
 
   useEffect(() => {

@@ -13,9 +13,10 @@ const Danso: React.FC<DansoProps> = ({ fingering, onToggleHole }) => {
   // HOLES_CONST[1] is Hole 2 (Top)
   // HOLES_CONST[2] is Hole 3 (Mid)
   // HOLES_CONST[3] is Hole 4 (Bot)
+  // HOLES_CONST[4] is Hole 5 (Bottom-most)
   
   const backHole = HOLES_CONST[0];
-  const frontHoles = [HOLES_CONST[1], HOLES_CONST[2], HOLES_CONST[3]];
+  const frontHoles = [HOLES_CONST[1], HOLES_CONST[2], HOLES_CONST[3], HOLES_CONST[4]];
 
   return (
     <div className="flex flex-row items-start justify-center gap-4 sm:gap-24 relative p-2 sm:p-4 select-none w-full max-w-[340px] sm:max-w-none mx-auto">
@@ -38,7 +39,7 @@ const Danso: React.FC<DansoProps> = ({ fingering, onToggleHole }) => {
           <div className="absolute top-[80%] w-full h-1 bg-stone-700/30 border-y border-stone-800/50"></div>
 
           {/* Front Holes */}
-          <div className="flex flex-col gap-8 sm:gap-12 mt-2 sm:mt-4 z-10">
+          <div className="flex flex-col gap-6 sm:gap-10 mt-2 sm:mt-4 z-10">
             {frontHoles.map((hole) => (
               <div key={hole.id} className="flex items-center relative">
                  {/* Number Label Left */}
@@ -56,12 +57,6 @@ const Danso: React.FC<DansoProps> = ({ fingering, onToggleHole }) => {
             ))}
           </div>
           
-          {/* Bottom (Unused hole visual) */}
-          <div className="absolute bottom-8 sm:bottom-12 opacity-50 pointer-events-none flex items-center justify-center">
-             <div className="w-6 sm:w-8 h-6 sm:h-8 bg-stone-900 rounded-full shadow-inner"></div>
-             <span className="absolute -left-8 sm:-left-12 text-stone-400 font-cute text-xs sm:text-sm w-6 text-right">5</span>
-          </div>
-
         </div>
 
         {/* Bottom of Flute */}

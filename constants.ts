@@ -73,4 +73,5 @@ export const HOLES: HoleConfig[] = [
   { id: 1, label: '제 2공', isBack: false },
   { id: 2, label: '제 3공', isBack: false },
   { id: 3, label: '제 4공', isBack: false },
+  { id: 4, label: '제 5공', isBack: false },
 ];
