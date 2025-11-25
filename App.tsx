@@ -157,14 +157,21 @@ function App() {
               )}
             </button>
             
-            {/* Info Box */}
+            {/* Info Box - Hand Positioning */}
             <div className="bg-amber-50 border-2 border-amber-100 p-3 sm:p-4 rounded-2xl flex flex-col justify-center">
-                <div className="flex items-center gap-2 text-amber-800 font-bold mb-1">
-                  <Music size={16} className="sm:w-[18px] sm:h-[18px]" />
-                  <span className="text-sm sm:text-base">운지 순서</span>
+                <div className="flex items-center gap-2 text-amber-800 font-bold mb-2">
+                  <Info size={16} className="sm:w-[18px] sm:h-[18px]" />
+                  <span className="text-sm sm:text-base">단소 짚는 법</span>
                 </div>
-                <div className="text-xs sm:text-sm text-stone-600 font-medium">
-                  중(4) → 임(3) → 무(2) → 황(1) → 태(0)
+                <div className="text-xs sm:text-sm text-stone-600 font-medium flex flex-col gap-1.5">
+                   <div className="flex items-center gap-2">
+                      <span className="bg-amber-200/60 px-2 py-0.5 rounded-md text-amber-900 font-bold whitespace-nowrap">왼손</span>
+                      <span>엄지(1), 검지(2), 중지(3)</span>
+                   </div>
+                   <div className="flex items-center gap-2">
+                      <span className="bg-amber-200/60 px-2 py-0.5 rounded-md text-amber-900 font-bold whitespace-nowrap">오른손</span>
+                      <span>중지(4)</span>
+                   </div>
                 </div>
             </div>
           </div>
