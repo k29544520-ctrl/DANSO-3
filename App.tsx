@@ -3,15 +3,13 @@ import Danso from './components/Danso';
 import NoteDisplay from './components/NoteDisplay';
 import { NOTES, INVALID_NOTE } from './constants';
 import { FingeringState, Note } from './types';
-import { audioService } from './services/audioService';
-import { Volume2, VolumeX, Info, Music } from 'lucide-react';
+import { Info } from 'lucide-react';
 
 function App() {
   // Index 0: Hole 1 (Back), 1: Hole 2, 2: Hole 3, 3: Hole 4, 4: Hole 5
   const [fingering, setFingering] = useState<FingeringState>([false, false, false, false, false]);
   const [currentNote, setCurrentNote] = useState<Note>(NOTES.TAE);
   const [hint, setHint] = useState<string>('');
-  const [isPlaying, setIsPlaying] = useState(false);
 
   // Determine note based on STRICT fingering rules
   const calculateNote = useCallback((holes: FingeringState): Note => {
@@ -53,14 +51,10 @@ function App() {
     
     if (newNote.id === 'invalid') {
       setHint(getFingeringHint(fingering));
-      if (isPlaying) audioService.stopTone();
     } else {
       setHint('');
-      if (isPlaying) {
-        audioService.playTone(newNote.frequency);
-      }
     }
-  }, [fingering, calculateNote, isPlaying, getFingeringHint]);
+  }, [fingering, calculateNote, getFingeringHint]);
 
   const handleToggleHole = (index: number) => {
     setFingering(prev => {
@@ -68,18 +62,6 @@ function App() {
       newState[index] = !newState[index];
       return newState;
     });
-  };
-
-  const toggleSound = () => {
-    if (isPlaying) {
-      setIsPlaying(false);
-      audioService.stopTone();
-    } else {
-      setIsPlaying(true);
-      if (currentNote.id !== 'invalid') {
-        audioService.playTone(currentNote.frequency);
-      }
-    }
   };
 
   // List of notes in display order (Requested: Jung Im Mu Hwang Tae)
@@ -95,7 +77,7 @@ function App() {
           단소 율명 익히기 🎋
         </h1>
         <p className="text-stone-500 text-sm sm:text-lg">
-          구멍을 막아보며 소리와 율명을 확인하세요
+          구멍을 막아보며 율명을 확인하세요
         </p>
       </header>
 
@@ -108,7 +90,7 @@ function App() {
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
             {/* Current Note Display */}
             <div className="flex-1">
-               <NoteDisplay note={currentNote} isPlaying={isPlaying} hint={hint} />
+               <NoteDisplay note={currentNote} hint={hint} />
             </div>
 
             {/* Scale Ladder (Visual Order) */}
@@ -132,48 +114,22 @@ function App() {
             </div>
           </div>
 
-          {/* Controls Container */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-            {/* Sound Control */}
-            <button
-              onClick={toggleSound}
-              className={`
-                flex items-center justify-center gap-2 sm:gap-3 px-6 py-3 sm:py-4 rounded-2xl text-lg sm:text-xl font-bold transition-all transform hover:scale-105 active:scale-95 shadow-md
-                ${isPlaying 
-                  ? 'bg-rose-500 text-white hover:bg-rose-600 ring-4 ring-rose-200' 
-                  : 'bg-emerald-500 text-white hover:bg-emerald-600 ring-4 ring-emerald-200'}
-              `}
-            >
-              {isPlaying ? (
-                <>
-                  <VolumeX size={20} className="sm:w-6 sm:h-6" />
-                  소리 끄기
-                </>
-              ) : (
-                <>
-                  <Volume2 size={20} className="sm:w-6 sm:h-6" />
-                  소리 켜기
-                </>
-              )}
-            </button>
-            
-            {/* Info Box - Hand Positioning */}
-            <div className="bg-amber-50 border-2 border-amber-100 p-3 sm:p-4 rounded-2xl flex flex-col justify-center">
-                <div className="flex items-center gap-2 text-amber-800 font-bold mb-2">
-                  <Info size={16} className="sm:w-[18px] sm:h-[18px]" />
-                  <span className="text-sm sm:text-base">단소 짚는 법</span>
-                </div>
-                <div className="text-xs sm:text-sm text-stone-600 font-medium flex flex-col gap-1.5">
-                   <div className="flex items-center gap-2">
-                      <span className="bg-amber-200/60 px-2 py-0.5 rounded-md text-amber-900 font-bold whitespace-nowrap">왼손</span>
-                      <span>엄지(1), 검지(2), 중지(3)</span>
-                   </div>
-                   <div className="flex items-center gap-2">
-                      <span className="bg-amber-200/60 px-2 py-0.5 rounded-md text-amber-900 font-bold whitespace-nowrap">오른손</span>
-                      <span>중지(4)</span>
-                   </div>
-                </div>
-            </div>
+          {/* Info Box - Hand Positioning */}
+          <div className="w-full bg-amber-50 border-2 border-amber-100 p-3 sm:p-4 rounded-2xl flex flex-col justify-center shadow-sm">
+              <div className="flex items-center gap-2 text-amber-800 font-bold mb-2">
+                <Info size={16} className="sm:w-[18px] sm:h-[18px]" />
+                <span className="text-sm sm:text-base">단소 짚는 법</span>
+              </div>
+              <div className="text-xs sm:text-sm text-stone-600 font-medium flex flex-col gap-1.5">
+                  <div className="flex items-center gap-2">
+                    <span className="bg-amber-200/60 px-2 py-0.5 rounded-md text-amber-900 font-bold whitespace-nowrap">왼손</span>
+                    <span>엄지(1), 검지(2), 중지(3)</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="bg-amber-200/60 px-2 py-0.5 rounded-md text-amber-900 font-bold whitespace-nowrap">오른손</span>
+                    <span>중지(4)</span>
+                  </div>
+              </div>
           </div>
         </div>
 

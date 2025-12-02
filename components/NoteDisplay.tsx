@@ -4,11 +4,10 @@ import { AlertCircle } from 'lucide-react';
 
 interface NoteDisplayProps {
   note: Note;
-  isPlaying: boolean;
   hint?: string;
 }
 
-const NoteDisplay: React.FC<NoteDisplayProps> = ({ note, isPlaying, hint }) => {
+const NoteDisplay: React.FC<NoteDisplayProps> = ({ note, hint }) => {
   const isInvalid = note.id === 'invalid';
 
   return (
@@ -17,7 +16,7 @@ const NoteDisplay: React.FC<NoteDisplayProps> = ({ note, isPlaying, hint }) => {
       shadow-lg transition-all duration-300 min-h-[220px] sm:min-h-[300px]
       ${isInvalid 
         ? 'bg-stone-50 border-4 border-stone-200' 
-        : `bg-white border-4 border-bamboo-300 ${isPlaying ? 'border-bamboo-400 ring-4 ring-bamboo-200/50' : ''}`
+        : 'bg-white border-4 border-bamboo-300'
       }
     `}>
       {/* Badge */}
@@ -25,7 +24,7 @@ const NoteDisplay: React.FC<NoteDisplayProps> = ({ note, isPlaying, hint }) => {
         absolute -top-3 sm:-top-4 px-3 sm:px-4 py-1 rounded-full text-xs sm:text-sm font-bold shadow-md transition-colors
         ${isInvalid ? 'bg-stone-400 text-white' : 'bg-bamboo-500 text-white'}
       `}>
-        {isInvalid ? '운지법 확인' : '현재 소리'}
+        {isInvalid ? '운지법 확인' : '현재 율명'}
       </div>
 
       {isInvalid ? (
@@ -33,7 +32,7 @@ const NoteDisplay: React.FC<NoteDisplayProps> = ({ note, isPlaying, hint }) => {
         <div className="flex flex-col items-center justify-center h-full gap-3 sm:gap-4 text-stone-500 animate-in fade-in duration-300">
           <AlertCircle className="opacity-40 text-amber-500 w-10 h-10 sm:w-12 sm:h-12" />
           <div className="text-lg sm:text-xl font-bold font-cute text-center px-2">
-            소리가 나지 않아요
+            알 수 없는 운지법
           </div>
           {hint && (
             <div className="text-sm sm:text-base bg-white px-3 py-2 sm:px-4 sm:py-3 rounded-xl border-2 border-amber-100 shadow-sm text-center text-amber-700 font-bold font-cute leading-snug mx-2">
@@ -64,15 +63,6 @@ const NoteDisplay: React.FC<NoteDisplayProps> = ({ note, isPlaying, hint }) => {
           <div className="text-center text-stone-600 font-cute text-base sm:text-lg px-2">
             {note.description}
           </div>
-          
-          {/* Sound Indicator */}
-          {isPlaying && (
-            <div className="absolute top-3 right-3 sm:top-4 sm:right-4 flex gap-1">
-               <div className="w-1 h-2 sm:h-3 bg-bamboo-400 animate-pulse"></div>
-               <div className="w-1 h-3 sm:h-4 bg-bamboo-500 animate-pulse delay-75"></div>
-               <div className="w-1 h-1.5 sm:h-2 bg-bamboo-400 animate-pulse delay-150"></div>
-            </div>
-          )}
         </>
       )}
     </div>
